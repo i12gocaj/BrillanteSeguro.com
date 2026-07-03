@@ -1,0 +1,16 @@
+<svg width="112" height="152" viewBox="56 34 112 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="brillante-gold" x1="112" y1="34" x2="112" y2="186" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E4A564"/>
+      <stop offset="0.55" stop-color="#D59557"/>
+      <stop offset="1" stop-color="#C88347"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#brillante-gold)" stroke-width="10" stroke-linecap="square" stroke-linejoin="round" shape-rendering="geometricPrecision">
+    <path d="M66 178V118A82 82 0 0 1 104 44"/>
+    <path d="M120 44A82 82 0 0 1 158 118V178"/>
+    <path d="M90 142A56 56 0 0 1 106 66"/>
+    <path d="M118 66A56 56 0 0 1 134 142"/>
+  </g>
+  <path d="M112 80C117 95 126 103 142 108C126 113 117 121 112 136C107 121 98 113 82 108C98 103 107 95 112 80Z" fill="url(#brillante-gold)"/>
+</svg>

@@ -1,0 +1,29 @@
+-- =====================================================
+-- BrillanteSeguro - Referencia de Storage
+-- =====================================================
+-- Este archivo es solo documentación auxiliar.
+-- La fuente de verdad de storage y RLS está en:
+--   supabase/migrations/202603070004_secure_storage_and_marketplace_price_rules.sql
+--
+-- Estado esperado:
+-- - Buckets reales:
+--   * seguridad-fotos
+--   * via-fotos
+--   * timos-fotos
+--   * mercado-fotos
+--   * mascotas-fotos
+-- - Todos los buckets deben ser privados (`public = false`)
+-- - La app guarda rutas internas de Storage, no URLs públicas
+-- - La app resuelve URLs firmadas en cliente para usuarios autenticados
+--
+-- Políticas vigentes esperadas en storage.objects:
+-- - `<bucket>_insert_authenticated`
+-- - `<bucket>_select_owner_staff_or_visible`
+-- - `<bucket>_update_owner_or_staff`
+-- - `<bucket>_delete_owner_or_staff`
+--
+-- Comprobación rápida:
+--   select id, public
+--   from storage.buckets
+--   where id in ('seguridad-fotos', 'via-fotos', 'timos-fotos', 'mercado-fotos', 'mascotas-fotos')
+--   order by id;

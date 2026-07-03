@@ -1,0 +1,41 @@
+.secrets/
+.claude/
+.vscode/
+
+# OpenNext
+.open-next
+
+# Next.js / build artifacts
+.next
+.next_broken_*
+out
+output
+.wrangler
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env*.local
+.dev.vars
+
+# Supabase local state
+supabase/.temp/
+supabase/seed_demo_data.sql
+supabase/promote_admin.sql
+
+# Local generated files
+tmp/
+work/
+/*.xlsx
+/*.xls
+*.tmp
+*.bak
+/.tmp-*
+/*.pdf
+/production_readiness_audit.md
+/security_best_practices_report.md
+
+# OS noise
+.DS_Store
+public/.DS_Store

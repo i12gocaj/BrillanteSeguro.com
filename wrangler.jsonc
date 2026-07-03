@@ -1,0 +1,70 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "brillanteseguro",
+	"workers_dev": false,
+	"compatibility_date": "2026-03-19",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"vars": {
+		"NEXTJS_ENV": "production",
+		"NEXT_INC_CACHE_KV_PREFIX": "incremental-cache",
+		"NEXT_PUBLIC_APP_URL": "https://brillanteseguro.es",
+		"NEXT_PUBLIC_SUPABASE_URL": "https://your-project.supabase.co",
+		"NEXT_PUBLIC_SUPABASE_ANON_KEY": "your-supabase-anon-key",
+		"ASOCIACION_REVIEW_EMAIL": "review@example.com",
+		"NEXT_PUBLIC_DEFAULT_LAT": "37.9098",
+		"NEXT_PUBLIC_DEFAULT_LNG": "-4.7995",
+		"NEXT_PUBLIC_DEFAULT_ZOOM": "14",
+		"NEXT_PUBLIC_ASSOCIATION_NAME": "Asociación de Vecinos de El Brillante",
+		"NEXT_PUBLIC_ASSOCIATION_TAX_ID": "set-in-private-environment",
+		"NEXT_PUBLIC_ASSOCIATION_ADDRESS": "set-in-private-environment",
+		"NEXT_PUBLIC_ASSOCIATION_EMAIL": "asociacion@example.com",
+		"NEXT_PUBLIC_LEGAL_OWNER_NAME": "Responsable de BrillanteSeguro",
+		"NEXT_PUBLIC_LEGAL_OWNER_TAX_ID": "set-in-private-environment",
+		"NEXT_PUBLIC_LEGAL_OWNER_ADDRESS": "set-in-private-environment",
+		"NEXT_PUBLIC_LEGAL_OWNER_EMAIL": "contacto@example.com",
+		"NEXT_PUBLIC_LEGAL_OWNER_LINKEDIN": "https://example.com"
+	},
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"kv_namespaces": [
+		{
+			"binding": "NEXT_INC_CACHE_KV",
+			"id": "your-cloudflare-kv-namespace-id"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "APP_STORAGE_R2",
+			"bucket_name": "your-r2-bucket-name"
+		}
+	],
+	"routes": [
+		{
+			"pattern": "brillanteseguro.es/*",
+			"zone_name": "brillanteseguro.es"
+		},
+		{
+			"pattern": "www.brillanteseguro.es/*",
+			"zone_name": "brillanteseguro.es"
+		}
+	],
+	"services": [
+		{
+			// Self-reference service binding, the service name must match the worker name
+			// see https://opennext.js.org/cloudflare/caching
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "brillanteseguro"
+		}
+	],
+	"images": {
+		// Enable image optimization
+		// see https://opennext.js.org/cloudflare/howtos/image
+		"binding": "IMAGES"
+	}
+}
