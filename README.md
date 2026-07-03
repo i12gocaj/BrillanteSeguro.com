@@ -1,74 +1,74 @@
 # BrillanteSeguro
 
-Plataforma vecinal para organizar alertas, incidencias y trámites de la asociación del barrio de El Brillante, en Córdoba.
+Neighbourhood platform for organizing alerts, incidents, and association workflows in El Brillante, Cordoba.
 
-Nace de un problema muy concreto: en los grupos de WhatsApp se avisaba de robos, coches sospechosos, timos o incidencias en la vía pública, pero la información se perdía entre cientos de mensajes. BrillanteSeguro convierte esos avisos en registros consultables, filtrables y útiles para detectar patrones con el tiempo.
+It started from a very specific problem: existing WhatsApp groups were useful for quick alerts, but important information about robberies, suspicious activity, scams, public-space issues, or lost pets quickly disappeared between hundreds of daily messages. BrillanteSeguro turns those messages into structured records that can be searched, filtered, mapped, and reviewed over time.
 
-No sustituye a emergencias ni a una denuncia. Sirve para que el vecindario tenga una memoria común, ordenada y fácil de revisar.
+It does not replace emergency services or police reports. Its purpose is to give the neighbourhood a shared, organized memory that can help detect patterns and make better decisions.
 
-Como caso de uso real, la plataforma llegó a reunir más de 300 usuarios registrados en el vecindario.
+As a real adoption case, the platform reached more than 300 registered users in the neighbourhood.
 
-## Qué incluye
+## What It Includes
 
-- Alertas de seguridad: robos, intentos, presencia sospechosa y avisos relacionados.
-- Incidencias de vía pública: farolas, aceras, mobiliario urbano, cristales y otros avisos.
-- Avisos de timos y fraudes, pensados especialmente para prevención entre vecinos.
-- Mascotas perdidas.
-- Mapa, mapa de calor, filtros por tipo, zona y fechas.
-- Estadísticas para ver evolución, categorías y franjas horarias.
-- Checklist de seguridad para viviendas.
-- Gestión completa de altas en la asociación: formulario, documentación, convivientes, firma manuscrita con OTP y soporte de AutoFirma.
-- Panel de administración y moderación.
-- Mercadillo de segunda mano.
-- Agenda de profesionales y servicios recomendados por la comunidad.
+- Security alerts: burglaries, attempts, suspicious activity, and related reports.
+- Public-space incidents: streetlights, pavements, urban furniture, broken glass, and other issues.
+- Scam and fraud warnings, especially useful for prevention among neighbours.
+- Lost pet alerts.
+- Map, heatmap, filters by type, area, and date.
+- Statistics for trends, categories, and time slots.
+- Home security checklist.
+- Full association enrollment workflow: form, documentation, household members, handwritten signature with OTP, and AutoFirma support.
+- Admin and moderation panels.
+- Second-hand neighbourhood marketplace.
+- Professional and local services directory recommended by the community.
 
-## Capturas
+## Screenshots
 
-Las capturas están hechas con datos de prueba y textos sanitizados.
+Screenshots use test data and sanitized text.
 
-| Dashboard | Alertas de seguridad |
+| Dashboard | Security Alerts |
 | --- | --- |
-| <img src="docs/screenshots/01-dashboard.png" width="420" alt="Dashboard de BrillanteSeguro"> | <img src="docs/screenshots/02-alertas-seguridad.png" width="420" alt="Alertas de seguridad"> |
+| <img src="docs/screenshots/01-dashboard.png" width="420" alt="BrillanteSeguro dashboard"> | <img src="docs/screenshots/02-alertas-seguridad.png" width="420" alt="Security alerts"> |
 
-| Vía pública | Timos |
+| Public Space | Scams |
 | --- | --- |
-| <img src="docs/screenshots/03-via-publica.png" width="420" alt="Incidencias de vía pública"> | <img src="docs/screenshots/04-timos.png" width="420" alt="Avisos de timos"> |
+| <img src="docs/screenshots/03-via-publica.png" width="420" alt="Public-space incidents"> | <img src="docs/screenshots/04-timos.png" width="420" alt="Scam warnings"> |
 
-| Mascotas | Mapa |
+| Pets | Map |
 | --- | --- |
-| <img src="docs/screenshots/05-animales-perdidos.png" width="420" alt="Animales perdidos"> | <img src="docs/screenshots/06-mapa-calor.png" width="420" alt="Mapa y mapa de calor"> |
+| <img src="docs/screenshots/05-animales-perdidos.png" width="420" alt="Lost pets"> | <img src="docs/screenshots/06-mapa-calor.png" width="420" alt="Map and heatmap"> |
 
-| Estadísticas | Mercadillo |
+| Statistics | Marketplace |
 | --- | --- |
-| <img src="docs/screenshots/07-estadisticas.png" width="420" alt="Estadísticas"> | <img src="docs/screenshots/08-mercado.png" width="420" alt="Mercadillo"> |
+| <img src="docs/screenshots/07-estadisticas.png" width="420" alt="Statistics"> | <img src="docs/screenshots/08-mercado.png" width="420" alt="Marketplace"> |
 
-| Profesionales | Nuevo anuncio |
+| Professionals | New Listing |
 | --- | --- |
-| <img src="docs/screenshots/09-agenda-profesional.png" width="420" alt="Agenda profesional"> | <img src="docs/screenshots/10-nuevo-anuncio.png" width="420" alt="Nuevo anuncio"> |
+| <img src="docs/screenshots/09-agenda-profesional.png" width="420" alt="Professional directory"> | <img src="docs/screenshots/10-nuevo-anuncio.png" width="420" alt="New listing"> |
 
-| Alta asociación | Checklist |
+| Association Enrollment | Checklist |
 | --- | --- |
-| <img src="docs/screenshots/11-asociacion-alta.png" width="420" alt="Alta en la asociación"> | <img src="docs/screenshots/12-checklist.png" width="420" alt="Checklist de seguridad"> |
+| <img src="docs/screenshots/11-asociacion-alta.png" width="420" alt="Association enrollment"> | <img src="docs/screenshots/12-checklist.png" width="420" alt="Security checklist"> |
 
-| Perfil | Administración |
+| Profile | Administration |
 | --- | --- |
-| <img src="docs/screenshots/13-perfil.png" width="420" alt="Perfil de usuario"> | <img src="docs/screenshots/14-admin.png" width="420" alt="Panel de administración"> |
+| <img src="docs/screenshots/13-perfil.png" width="420" alt="User profile"> | <img src="docs/screenshots/14-admin.png" width="420" alt="Administration panel"> |
 
-| Inscripciones | Acceso |
+| Enrollments | Login |
 | --- | --- |
-| <img src="docs/screenshots/15-admin-inscripciones.png" width="420" alt="Gestión de inscripciones"> | <img src="docs/screenshots/16-login.png" width="420" alt="Login"> |
+| <img src="docs/screenshots/15-admin-inscripciones.png" width="420" alt="Enrollment management"> | <img src="docs/screenshots/16-login.png" width="420" alt="Login"> |
 
-| Registro | Recuperar contraseña |
+| Sign Up | Password Recovery |
 | --- | --- |
-| <img src="docs/screenshots/17-registro.png" width="420" alt="Registro"> | <img src="docs/screenshots/18-recuperar.png" width="420" alt="Recuperar contraseña"> |
+| <img src="docs/screenshots/17-registro.png" width="420" alt="Sign up"> | <img src="docs/screenshots/18-recuperar.png" width="420" alt="Password recovery"> |
 
-| Legal | Privacidad |
+| Legal Notice | Privacy |
 | --- | --- |
-| <img src="docs/screenshots/19-aviso-legal.png" width="420" alt="Aviso legal"> | <img src="docs/screenshots/20-privacidad.png" width="420" alt="Privacidad"> |
+| <img src="docs/screenshots/19-aviso-legal.png" width="420" alt="Legal notice"> | <img src="docs/screenshots/20-privacidad.png" width="420" alt="Privacy policy"> |
 
-| Términos | Cookies |
+| Terms | Cookies |
 | --- | --- |
-| <img src="docs/screenshots/21-terminos.png" width="420" alt="Términos"> | <img src="docs/screenshots/22-cookies.png" width="420" alt="Cookies"> |
+| <img src="docs/screenshots/21-terminos.png" width="420" alt="Terms"> | <img src="docs/screenshots/22-cookies.png" width="420" alt="Cookies"> |
 
 ## Stack
 
@@ -78,10 +78,10 @@ Las capturas están hechas con datos de prueba y textos sanitizados.
 - Supabase
 - Leaflet / OpenStreetMap
 - Recharts
-- Cloudflare Workers con OpenNext
-- R2 para almacenamiento
+- Cloudflare Workers with OpenNext
+- R2 for storage
 
-## Desarrollo
+## Development
 
 ```bash
 npm install
@@ -89,20 +89,20 @@ cp .env.example .env.local
 npm run dev
 ```
 
-La app queda disponible en `http://localhost:3000`.
+The app runs at `http://localhost:3000`.
 
-Para producción:
+For production:
 
 ```bash
 npm run build
 npm run start
 ```
 
-## Base de datos
+## Database
 
-Las migraciones están en `supabase/migrations`. Los archivos `schema.sql`, `rls_policies.sql` y `storage_policies.sql` quedan como apoyo para entender la estructura.
+Migrations live in `supabase/migrations`. The `schema.sql`, `rls_policies.sql`, and `storage_policies.sql` files are included as supporting references for understanding the structure.
 
-Buckets esperados en Supabase Storage:
+Expected Supabase Storage buckets:
 
 - `seguridad-fotos`
 - `via-fotos`
@@ -111,8 +111,8 @@ Buckets esperados en Supabase Storage:
 - `mascotas-fotos`
 - `profesionales-fotos`
 
-Los buckets deben ser privados. La aplicación guarda rutas internas y genera URLs firmadas para usuarios autenticados.
+Buckets should be private. The app stores internal object paths and generates signed URLs for authenticated users.
 
-## Privacidad
+## Privacy
 
-El proyecto trabaja con información sensible: ubicación aproximada, teléfonos, documentos de inscripción y actividad vecinal. Por eso el repo no incluye `.env`, secretos, datos reales ni capturas con información personal.
+The project handles sensitive information: approximate locations, phone numbers, enrollment documents, and neighbourhood activity. For that reason, the repository does not include `.env` files, secrets, real data, or screenshots with personal information.
