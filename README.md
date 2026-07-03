@@ -6,6 +6,8 @@ Nace de un problema muy concreto: en los grupos de WhatsApp se avisaba de robos,
 
 No sustituye a emergencias ni a una denuncia. Sirve para que el vecindario tenga una memoria común, ordenada y fácil de revisar.
 
+Como caso de uso real, la plataforma llegó a reunir más de 300 usuarios registrados en el vecindario.
+
 ## Qué incluye
 
 - Alertas de seguridad: robos, intentos, presencia sospechosa y avisos relacionados.
