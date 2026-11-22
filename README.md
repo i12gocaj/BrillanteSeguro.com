@@ -1,12 +1,12 @@
 # BrillanteSeguro
 
-Neighbourhood platform for organizing alerts, incidents, and association workflows in El Brillante, Cordoba.
+Neighbourhood platform for organizing alerts, incidents, and association workflows in El Brillante, Córdoba.
 
 It started from a very specific problem: existing WhatsApp groups were useful for quick alerts, but important information about robberies, suspicious activity, scams, public-space issues, or lost pets quickly disappeared between hundreds of daily messages. BrillanteSeguro turns those messages into structured records that can be searched, filtered, mapped, and reviewed over time.
 
 It does not replace emergency services or police reports. Its purpose is to give the neighbourhood a shared, organized memory that can help detect patterns and make better decisions.
 
-As a real adoption case, the platform reached more than 300 registered users in the neighbourhood.
+More than 400 neighbours registered.
 
 ## What It Includes
 
@@ -17,7 +17,7 @@ As a real adoption case, the platform reached more than 300 registered users in 
 - Map, heatmap, filters by type, area, and date.
 - Statistics for trends, categories, and time slots.
 - Home security checklist.
-- Full association enrollment workflow: form, documentation, household members, handwritten signature with OTP, and AutoFirma support.
+- Full association enrollment workflow: form, documentation, household members, handwritten signature with OTP, and support for AutoFirma (the Spanish government's e-signature app).
 - Admin and moderation panels.
 - Second-hand neighbourhood marketplace.
 - Professional and local services directory recommended by the community.
@@ -83,7 +83,11 @@ Screenshots use test data and sanitized text.
 
 ## Development
 
+Requires Node.js 20.9 or later.
+
 ```bash
+git clone https://github.com/i12gocaj/BrillanteSeguro.com.git
+cd BrillanteSeguro.com
 npm install
 cp .env.example .env.local
 npm run dev
@@ -97,6 +101,9 @@ For production:
 npm run build
 npm run start
 ```
+
+To deploy to Cloudflare Workers with OpenNext, run `npm run deploy`.
+Before that, replace the placeholder R2 bucket name in `wrangler.jsonc` with your own.
 
 ## Database
 
