@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useSyncExternalStore } from 'react'
 import Link from 'next/link'
+import { DataProtectionNotice } from '@/components/legal/DataProtectionNotice'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { useAuth } from '@/context/AuthContext'
@@ -266,6 +267,7 @@ function LandingPage() {
                     </div>
                 </section>
 
+                <div className="mx-auto mt-8 max-w-5xl px-4"><DataProtectionNotice /></div>
             </main>
 
             {/* Footer */}
@@ -423,6 +425,7 @@ function SuggestionsSection({ initialItems = [], loading = false, tutorialMode =
                         maxLength={1500}
                         required
                     />
+                    <DataProtectionNotice inbox />
                     <button type="submit" disabled={tutorialMode || saving} className="btn-primary w-full sm:w-auto">
                         {saving ? <Spinner size="sm" /> : 'Enviar al buzon'}
                     </button>
@@ -702,6 +705,7 @@ function DashboardPage({ accessDenied }) {
                     tutorialMode={isBuzonTutorial}
                     sectionRef={suggestionsSectionRef}
                 />
+                <div className="mx-auto mt-8 max-w-5xl px-4"><DataProtectionNotice /></div>
             </main>
 
             <Modal

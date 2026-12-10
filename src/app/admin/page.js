@@ -847,12 +847,12 @@ export default function AdminPage() {
         { id: 'timos', label: `Timos (${totals.timos})` },
         { id: 'mascotas', label: `Mascotas (${totals.mascotas})` },
         { id: 'mercado', label: `Mercado (${totals.mercado})` },
-        { id: 'incidencias', label: `Inc. Publicas (${totals.incidencias})` }
+        { id: 'incidencias', label: `Inc. Publicas (${totals.incidencias})` },
+        { id: 'sugerencias', label: `Buzón (${totals.sugerencias})` }
     ]
 
     if (isAdmin) {
         tabs.push(
-            { id: 'sugerencias', label: `Buzon (${totals.sugerencias})` },
             { id: 'actividad', label: 'Actividad' }
         )
         tabs.push({ id: 'usuarios', label: `Usuarios (${usersDirectoryCount})` })
@@ -860,7 +860,7 @@ export default function AdminPage() {
 
     useEffect(() => {
         if (!isStaff) return
-        if (!isAdmin && ['sugerencias', 'actividad', 'usuarios'].includes(activeTab)) {
+        if (!isAdmin && ['actividad', 'usuarios'].includes(activeTab)) {
             setActiveTab('incidentes')
             setCurrentPage(1)
         }

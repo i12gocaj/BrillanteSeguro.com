@@ -24,51 +24,19 @@ More than 400 neighbours registered.
 
 ## Screenshots
 
-Screenshots use test data and sanitized text.
+The gallery shows the deployed interface. Signed-in screens display fictional examples, including map points, statistics, and enrollment records.
 
-| Dashboard | Security Alerts |
-| --- | --- |
-| <img src="docs/screenshots/01-dashboard.png" width="420" alt="BrillanteSeguro dashboard"> | <img src="docs/screenshots/02-alertas-seguridad.png" width="420" alt="Security alerts"> |
+<img src="docs/screenshots/01-dashboard.png" width="920" alt="BrillanteSeguro dashboard with shortcuts to the main neighbourhood tools">
 
-| Public Space | Scams |
+| Community Map | Neighbourhood Statistics |
 | --- | --- |
-| <img src="docs/screenshots/03-via-publica.png" width="420" alt="Public-space incidents"> | <img src="docs/screenshots/04-timos.png" width="420" alt="Scam warnings"> |
+| <img src="docs/screenshots/24-mapa.png" width="450" alt="Community map with colour-coded incident markers"> | <img src="docs/screenshots/07-estadisticas.png" width="450" alt="Neighbourhood statistics with summary cards and charts"> |
 
-| Pets | Map |
+| Marketplace | Association Enrollment |
 | --- | --- |
-| <img src="docs/screenshots/05-animales-perdidos.png" width="420" alt="Lost pets"> | <img src="docs/screenshots/06-mapa-calor.png" width="420" alt="Map and heatmap"> |
+| <img src="docs/screenshots/08-mercado.png" width="450" alt="Neighbourhood marketplace with sale and loan listings"> | <img src="docs/screenshots/11-asociacion-alta.png" width="450" alt="Association enrollment form and application steps"> |
 
-| Statistics | Marketplace |
-| --- | --- |
-| <img src="docs/screenshots/07-estadisticas.png" width="420" alt="Statistics"> | <img src="docs/screenshots/08-mercado.png" width="420" alt="Marketplace"> |
-
-| Professionals | New Listing |
-| --- | --- |
-| <img src="docs/screenshots/09-agenda-profesional.png" width="420" alt="Professional directory"> | <img src="docs/screenshots/10-nuevo-anuncio.png" width="420" alt="New listing"> |
-
-| Association Enrollment | Checklist |
-| --- | --- |
-| <img src="docs/screenshots/11-asociacion-alta.png" width="420" alt="Association enrollment"> | <img src="docs/screenshots/12-checklist.png" width="420" alt="Security checklist"> |
-
-| Profile | Administration |
-| --- | --- |
-| <img src="docs/screenshots/13-perfil.png" width="420" alt="User profile"> | <img src="docs/screenshots/14-admin.png" width="420" alt="Administration panel"> |
-
-| Enrollments | Login |
-| --- | --- |
-| <img src="docs/screenshots/15-admin-inscripciones.png" width="420" alt="Enrollment management"> | <img src="docs/screenshots/16-login.png" width="420" alt="Login"> |
-
-| Sign Up | Password Recovery |
-| --- | --- |
-| <img src="docs/screenshots/17-registro.png" width="420" alt="Sign up"> | <img src="docs/screenshots/18-recuperar.png" width="420" alt="Password recovery"> |
-
-| Legal Notice | Privacy |
-| --- | --- |
-| <img src="docs/screenshots/19-aviso-legal.png" width="420" alt="Legal notice"> | <img src="docs/screenshots/20-privacidad.png" width="420" alt="Privacy policy"> |
-
-| Terms | Cookies |
-| --- | --- |
-| <img src="docs/screenshots/21-terminos.png" width="420" alt="Terms"> | <img src="docs/screenshots/22-cookies.png" width="420" alt="Cookies"> |
+[Browse all 25 screenshots](docs/screenshots/README.md), including the mobile dashboard, heatmap, and moderation tools.
 
 ## Stack
 
@@ -83,12 +51,12 @@ Screenshots use test data and sanitized text.
 
 ## Development
 
-Requires Node.js 20.9 or later.
+Use Node.js 22.13 or later.
 
 ```bash
 git clone https://github.com/i12gocaj/BrillanteSeguro.com.git
 cd BrillanteSeguro.com
-npm install
+npm ci
 cp .env.example .env.local
 npm run dev
 ```
@@ -102,12 +70,19 @@ npm run build
 npm run start
 ```
 
-To deploy to Cloudflare Workers with OpenNext, run `npm run deploy`.
-Before that, replace the placeholder R2 bucket name in `wrangler.jsonc` with your own.
+## Starting with a Fresh Deployment
+
+- Use `.env.example` as the environment reference. Set your Supabase URL and public key for the browser, and keep service credentials and the association encryption secret on the server.
+- Review the database baseline and incremental migrations below before enabling sign-ups. Configure the Supabase Auth site URL, redirect URLs, and email delivery for the new domain.
+- For Cloudflare Workers with OpenNext, provision the R2 bucket and KV namespace. Set their bindings and the domain routes in `wrangler.jsonc`, then use `npm run deploy`.
+- Configure the association encryption secret, Resend sender and review address to enable document and enrollment workflows. Configure the timestamping service if the intended signing flow requires it.
+- Run a smoke test with disposable accounts that covers registration, sign-in, the map, an image upload, and an enrollment through the staff review screen.
+
+The archive contains source and screenshots. A new deployment starts with a new database and empty file storage.
 
 ## Database
 
-Migrations live in `supabase/migrations`. The `schema.sql`, `rls_policies.sql`, and `storage_policies.sql` files are included as supporting references for understanding the structure.
+The SQL in `supabase/schema.sql`, `supabase/rls_policies.sql`, and `supabase/migrations/` records the baseline and subsequent schema changes. The migration directory starts with changes to existing tables. Review the baseline and migration order against a disposable Supabase project before using the schema for a fresh deployment. `supabase/storage_policies.sql` describes the storage access model.
 
 Expected Supabase Storage buckets:
 

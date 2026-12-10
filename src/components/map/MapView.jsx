@@ -110,25 +110,15 @@ export default function MapView({
             stage: 'primary',
             loadedTiles: 0
         }
-    const useFallbackTiles = effectiveTileStageState.stage === 'fallback'
     const useSimplifiedMap = effectiveTileStageState.stage === 'simplified'
     const requiredLoadedTileCount = 1
     const tileLoadSucceeded = effectiveTileStageState.loadedTiles >= requiredLoadedTileCount
-    const showCompatibilityBackdrop = useFallbackTiles && !tileLoadSucceeded && !useSimplifiedMap
-    const primaryTileLayerConfig = resolvedMapTheme === 'light'
-        ? {
-            attribution: '&copy; <a href="https://carto.com/">CARTO</a>',
-            url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'
-        }
-        : {
-            attribution: '&copy; <a href="https://carto.com/">CARTO</a>',
-            url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-        }
-    const fallbackTileLayerConfig = {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    // CARTO can return a successful PNG containing an API-key warning.
+    // Use the public OSM layer directly; tileload cannot detect text inside images.
+    const tileLayerConfig = {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
     }
-    const tileLayerConfig = useFallbackTiles ? fallbackTileLayerConfig : primaryTileLayerConfig
 
     // Prepare heat map data
     const heatData = useMemo(() => {
@@ -163,7 +153,7 @@ export default function MapView({
     useEffect(() => {
         tileErrorCountRef.current = 0
         tileLoadCountRef.current = 0
-    }, [resolvedMapTheme, useFallbackTiles, useSimplifiedMap])
+    }, [resolvedMapTheme, useSimplifiedMap])
 
     useEffect(() => {
         if (typeof window === 'undefined') return undefined
@@ -222,7 +212,7 @@ export default function MapView({
         return () => {
             timeoutIds.forEach((timeoutId) => window.clearTimeout(timeoutId))
         }
-    }, [mapHeight, resolvedMapTheme, useFallbackTiles, useSimplifiedMap])
+    }, [mapHeight, resolvedMapTheme, useSimplifiedMap])
 
     useEffect(() => {
         if (tileLoadSucceeded || useSimplifiedMap) {
@@ -245,14 +235,14 @@ export default function MapView({
 
                 return {
                     theme: resolvedMapTheme,
-                    stage: currentState.stage === 'primary' ? 'fallback' : 'simplified',
+                    stage: 'simplified',
                     loadedTiles: 0
                 }
             })
-        }, useFallbackTiles ? 2600 : 3400)
+        }, 6000)
 
         return () => window.clearTimeout(timeoutId)
-    }, [tileLoadSucceeded, useFallbackTiles, useSimplifiedMap, resolvedMapTheme, requiredLoadedTileCount])
+    }, [tileLoadSucceeded, useSimplifiedMap, resolvedMapTheme, requiredLoadedTileCount])
 
     if (!mapReady || !mapHeight) {
         return (
@@ -272,16 +262,6 @@ export default function MapView({
             className={`relative overflow-hidden rounded-2xl ${className}`}
             style={{ height: `${mapHeight}px`, minHeight: `${mapHeight}px` }}
         >
-            {showCompatibilityBackdrop && (
-                <SimplifiedMapFallback
-                    incidentes={incidentes}
-                    selectedIncidente={selectedIncidente}
-                    onMarkerClick={onMarkerClick}
-                    mapTheme={resolvedMapTheme}
-                    interactive={false}
-                    compactMessage
-                />
-            )}
             {useSimplifiedMap ? (
                 <SimplifiedMapFallback
                     incidentes={incidentes}
@@ -291,10 +271,11 @@ export default function MapView({
                 />
             ) : (
                 <MapContainer
-                    key={`map-${resolvedMapTheme}-${useFallbackTiles ? 'fallback' : 'primary'}`}
+                    key={`map-${resolvedMapTheme}-osm`}
                     center={center || [DEFAULT_COORDS.lat, DEFAULT_COORDS.lng]}
                     zoom={zoom || DEFAULT_COORDS.zoom}
                     minZoom={12}
+                    maxZoom={19}
                     zoomSnap={0.25}
                     zoomDelta={0.5}
                     maxBounds={[MAP_BOUNDS.southWest, MAP_BOUNDS.northEast]}
@@ -316,9 +297,12 @@ export default function MapView({
                     }}
                 >
                     <TileLayer
-                        key={`${resolvedMapTheme}-${useFallbackTiles ? 'fallback' : 'primary'}`}
+                        key={`${resolvedMapTheme}-osm`}
                         attribution={tileLayerConfig.attribution}
                         url={tileLayerConfig.url}
+                        className={resolvedMapTheme === 'dark' ? 'map-tiles-dark' : 'map-tiles-light'}
+                        maxNativeZoom={19}
+                        maxZoom={19}
                         eventHandlers={{
                             tileload: () => {
                                 tileLoadCountRef.current += 1
@@ -337,17 +321,11 @@ export default function MapView({
 
                                 if (!tileLoadSucceeded && tileErrorCountRef.current >= 3) {
                                     setTileStageState((current) => {
-                                        const currentState = current.theme === resolvedMapTheme
-                                            ? current
-                                            : {
-                                                theme: resolvedMapTheme,
-                                                stage: 'primary',
-                                                loadedTiles: 0
-                                            }
+                                        if (current.theme === resolvedMapTheme && current.loadedTiles >= requiredLoadedTileCount) return current
 
                                         return {
                                             theme: resolvedMapTheme,
-                                            stage: currentState.stage === 'primary' ? 'fallback' : 'simplified',
+                                            stage: 'simplified',
                                             loadedTiles: 0
                                         }
                                     })
@@ -392,11 +370,7 @@ export default function MapView({
                 )}
             </AnimatePresence>
 
-            {useFallbackTiles && (
-                <div className="absolute left-3 top-3 z-20 rounded-full border border-white/10 bg-dark-900/90 px-3 py-1.5 text-xs text-dark-200 shadow-lg shadow-dark-950/40">
-                    Mapa en modo compatible
-                </div>
-            )}
+
         </div>
     )
 }

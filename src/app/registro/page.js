@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { DataProtectionNotice } from '@/components/legal/DataProtectionNotice'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { useAuth } from '@/context/AuthContext'
@@ -255,6 +256,8 @@ export default function RegistroPage() {
                                 error={errors.telefono}
                                 hint="Obligatorio para verificar cuenta"
                             />
+
+                            <DataProtectionNotice />
 
                             {/* Privacidad */}
                             <div className="pt-2">

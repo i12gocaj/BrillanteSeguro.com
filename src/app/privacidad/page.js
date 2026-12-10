@@ -8,6 +8,21 @@ export default function PrivacidadPage() {
             title="Política de privacidad"
             intro="Esta política explica qué datos trata brillanteseguro.es, con qué finalidad, sobre qué base jurídica y qué derechos puedes ejercer en relación con tu cuenta y tu actividad dentro del portal."
         >
+            <section id="proteccion-de-datos" className="scroll-mt-24 rounded-2xl border border-primary-500/30 bg-primary-500/10 p-5">
+                <h2 className="text-xl font-semibold text-dark-50">Cláusula de protección de datos</h2>
+                <p className="mt-4">
+                    Conforme al artículo 13 del Reglamento (UE) 2016/679, Reglamento General de Protección de Datos de la Unión Europea (RGPD), y a la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, se facilita a continuación la información sobre el responsable, las finalidades, las bases jurídicas, los destinatarios, la conservación y los derechos relativos al tratamiento de tus datos personales.
+                </p>
+                <p className="mt-3">
+                    Los datos obligatorios de cada formulario son necesarios para atender el servicio o trámite solicitado; si no los facilitas, no podremos completarlo. Los datos opcionales son voluntarios. Cuando el tratamiento dependa de tu consentimiento, puedes retirarlo en cualquier momento contactando con la asociación, sin afectar al tratamiento realizado anteriormente.
+                </p>
+                <p className="mt-3">
+                    Puedes consultar los textos oficiales del{' '}
+                    <a href="https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807" className="text-primary-300 underline">RGPD</a> y de la{' '}
+                    <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673" className="text-primary-300 underline">Ley Orgánica 3/2018</a>.
+                </p>
+            </section>
+
             <section>
                 <h2 className="text-xl font-semibold text-dark-100">1. Responsable del tratamiento</h2>
                 <div className="mt-4 rounded-2xl border border-white/10 bg-dark-950/55 p-5">
@@ -89,6 +104,9 @@ export default function PrivacidadPage() {
                 </p>
                 <p className="mt-3">
                     El portal permite actualmente el registro sin un filtro previo que valide si la persona registrada es realmente vecina del barrio. Por tanto, cualquier contenido que publiques y que la plataforma muestre a usuarios registrados puede ser visto por cualquier persona con una cuenta activa, no solo por vecinos verificados de El Brillante.
+                </p>
+                <p className="mt-3">
+                    Las solicitudes del buzón no son públicas: pueden consultarlas su autor y el equipo autorizado de administración y moderación, que puede responderlas y gestionar su estado.
                 </p>
                 <p className="mt-3">
                     Los expedientes de inscripción, la documentación asociada, los IBAN y las evidencias de firma no son públicos: solo pueden acceder a ellos el propio solicitante y el personal autorizado con funciones de administración o moderación.

@@ -1,4 +1,4 @@
-export const LEGAL_UPDATED_LABEL = '18 de marzo de 2026'
+export const LEGAL_UPDATED_LABEL = '9 de septiembre de 2026'
 
 export const LEGAL_ASSOCIATION = {
     name: process.env.NEXT_PUBLIC_ASSOCIATION_NAME || 'Asociación de Vecinos de El Brillante',

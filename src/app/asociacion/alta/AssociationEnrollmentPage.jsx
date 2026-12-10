@@ -84,7 +84,7 @@ const STEP_CONTEXT_BLOCKS = {
         {
             title: 'Protección de datos',
             paragraphs: [
-                'De conformidad con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018, se informa de que los datos personales facilitados serán tratados por la Asociación de Vecinos del Brillante con la finalidad de gestionar el alta como socio/a, el cobro de cuotas, la comunicación de información asociativa, bien sea efectuada de manera electrónica o física, y el cumplimiento de obligaciones legales.',
+                'De conformidad con el artículo 13 del Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018, se informa de que los datos personales facilitados serán tratados por la Asociación de Vecinos del Brillante con la finalidad de gestionar el alta como socio/a, el cobro de cuotas, la comunicación de información asociativa, bien sea efectuada de manera electrónica o física, y el cumplimiento de obligaciones legales.',
                 'La base legal del tratamiento es el consentimiento de la persona interesada y la relación asociativa.',
                 'Los datos no se cederán a terceros salvo obligación legal y tendrán tratamiento limitado, ejercido por la junta directiva y gestor autorizado de la presente asociación.',
                 'Antes de aceptar y firmar la solicitud, debes consultar también los estatutos completos de la Asociación.',

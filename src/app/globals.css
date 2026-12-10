@@ -352,6 +352,15 @@
 }
 
 /* ===== LEAFLET MAP OVERRIDES ===== */
+/* Filter only the base tiles, preserving marker and heatmap colors. */
+.map-tiles-dark {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.65);
+}
+
+.map-tiles-light {
+  filter: none;
+}
+
 .leaflet-container {
   @apply bg-dark-900 font-sans;
 }
