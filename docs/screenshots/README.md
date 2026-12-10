@@ -1,16 +1,18 @@
-# BrillanteSeguro screenshots
+# Capturas de BrillanteSeguro
 
-Captured from the deployed site on 10 December 2026. Signed-in views show fictional examples.
+Las 25 imágenes se tomaron de la web desplegada el 10 de diciembre de 2026. Las pantallas con sesión muestran ejemplos ficticios.
 
-| Area | Screens |
+[Ver todas las capturas en el README principal](../../README.md#capturas).
+
+| Área | Archivos |
 | --- | --- |
-| Overview | [Public home](00-inicio.png) · [Dashboard](01-dashboard.png) · [Mobile dashboard](23-movil.png) |
-| Neighbourhood reports | [Security alerts](02-alertas-seguridad.png) · [Public-space incidents](03-via-publica.png) · [Scams](04-timos.png) · [Lost pets](05-animales-perdidos.png) |
-| Map and activity | [Map](24-mapa.png) · [Heatmap](06-mapa-calor.png) · [Statistics](07-estadisticas.png) |
-| Marketplace | [Listings](08-mercado.png) · [Professional directory](09-agenda-profesional.png) · [New listing](10-nuevo-anuncio.png) |
-| Association and safety | [Enrollment](11-asociacion-alta.png) · [Home security checklist](12-checklist.png) |
-| Account | [Profile](13-perfil.png) · [Sign in](16-login.png) · [Sign up](17-registro.png) · [Password recovery](18-recuperar.png) |
-| Administration | [Moderation](14-admin.png) · [Enrollment management](15-admin-inscripciones.png) |
-| Legal pages | [Legal notice](19-aviso-legal.png) · [Privacy](20-privacidad.png) · [Terms](21-terminos.png) · [Cookies](22-cookies.png) |
+| Inicio | [Portada pública](00-inicio.png) · [Panel principal](01-dashboard.png) · [Panel en móvil](23-movil.png) |
+| Avisos vecinales | [Alertas de seguridad](02-alertas-seguridad.png) · [Vía pública](03-via-publica.png) · [Timos](04-timos.png) · [Mascotas perdidas](05-animales-perdidos.png) |
+| Mapa y actividad | [Mapa vecinal](24-mapa.png) · [Mapa de calor](06-mapa-calor.png) · [Estadísticas](07-estadisticas.png) |
+| Mercadillo | [Anuncios](08-mercado.png) · [Directorio de profesionales](09-agenda-profesional.png) · [Nuevo anuncio](10-nuevo-anuncio.png) |
+| Asociación y seguridad | [Alta en la asociación](11-asociacion-alta.png) · [Seguridad en la vivienda](12-checklist.png) |
+| Cuenta | [Perfil](13-perfil.png) · [Inicio de sesión](16-login.png) · [Registro](17-registro.png) · [Recuperación de contraseña](18-recuperar.png) |
+| Administración | [Moderación](14-admin.png) · [Gestión de inscripciones](15-admin-inscripciones.png) |
+| Páginas legales | [Aviso legal](19-aviso-legal.png) · [Privacidad](20-privacidad.png) · [Términos de uso](21-terminos.png) · [Cookies](22-cookies.png) |
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+Datos cartográficos © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright).

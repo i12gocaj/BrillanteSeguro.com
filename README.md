@@ -1,57 +1,89 @@
 # BrillanteSeguro
 
-Neighbourhood platform for organizing alerts, incidents, and association workflows in El Brillante, Córdoba.
+Plataforma vecinal para compartir alertas, comunicar incidencias y tramitar altas en la asociación del barrio de El Brillante, en Córdoba.
 
-It started from a very specific problem: existing WhatsApp groups were useful for quick alerts, but important information about robberies, suspicious activity, scams, public-space issues, or lost pets quickly disappeared between hundreds of daily messages. BrillanteSeguro turns those messages into structured records that can be searched, filtered, mapped, and reviewed over time.
+El proyecto surgió de los grupos de WhatsApp del barrio. Servían para avisar rápido de robos, timos, averías en la vía pública o mascotas perdidas, pero los avisos se perdían entre los mensajes. BrillanteSeguro los convierte en registros que se pueden buscar, filtrar, consultar en un mapa y revisar con el tiempo.
 
-It does not replace emergency services or police reports. Its purpose is to give the neighbourhood a shared, organized memory that can help detect patterns and make better decisions.
+El portal reunió a más de 400 vecinos registrados. Se diseñó para compartir información vecinal y detectar patrones. Las emergencias y las denuncias se atienden por sus canales oficiales.
 
-More than 400 neighbours registered.
+## Funcionalidades
 
-## What It Includes
+- Alertas de seguridad sobre robos, intentos de robo y actividad sospechosa.
+- Incidencias en la vía pública, como farolas fundidas, aceras en mal estado y daños en el mobiliario urbano.
+- Avisos de timos y fraudes, y alertas de mascotas perdidas.
+- Mapa de incidencias y mapa de calor con filtros por tipo, zona y fecha.
+- Estadísticas por categoría, franja horaria y periodo.
+- Lista de comprobación de seguridad para viviendas.
+- Alta en la asociación con formulario, documentación, convivientes, firma manuscrita con código de un solo uso y compatibilidad con AutoFirma.
+- Paneles de administración y moderación.
+- Mercadillo vecinal y directorio de profesionales y servicios recomendados.
 
-- Security alerts: burglaries, attempts, suspicious activity, and related reports.
-- Public-space incidents: streetlights, pavements, urban furniture, broken glass, and other issues.
-- Scam and fraud warnings, especially useful for prevention among neighbours.
-- Lost pet alerts.
-- Map, heatmap, filters by type, area, and date.
-- Statistics for trends, categories, and time slots.
-- Home security checklist.
-- Full association enrollment workflow: form, documentation, household members, handwritten signature with OTP, and support for AutoFirma (the Spanish government's e-signature app).
-- Admin and moderation panels.
-- Second-hand neighbourhood marketplace.
-- Professional and local services directory recommended by the community.
+## Capturas
 
-## Screenshots
+Las 25 capturas se hicieron en la web desplegada. Las pantallas con sesión muestran ejemplos ficticios, incluidos los puntos del mapa, las estadísticas y los expedientes de inscripción.
 
-The gallery shows the deployed interface. Signed-in screens display fictional examples, including map points, statistics, and enrollment records.
+<img src="docs/screenshots/01-dashboard.png" width="920" alt="Panel principal de BrillanteSeguro con acceso a los servicios vecinales">
 
-<img src="docs/screenshots/01-dashboard.png" width="920" alt="BrillanteSeguro dashboard with shortcuts to the main neighbourhood tools">
-
-| Community Map | Neighbourhood Statistics |
+| Portada pública | Panel en móvil |
 | --- | --- |
-| <img src="docs/screenshots/24-mapa.png" width="450" alt="Community map with colour-coded incident markers"> | <img src="docs/screenshots/07-estadisticas.png" width="450" alt="Neighbourhood statistics with summary cards and charts"> |
+| <img src="docs/screenshots/00-inicio.png" width="440" alt="Portada pública de BrillanteSeguro"> | <img src="docs/screenshots/23-movil.png" width="190" alt="Panel principal de BrillanteSeguro en móvil"> |
 
-| Marketplace | Association Enrollment |
+| Alertas de seguridad | Incidencias en la vía pública |
 | --- | --- |
-| <img src="docs/screenshots/08-mercado.png" width="450" alt="Neighbourhood marketplace with sale and loan listings"> | <img src="docs/screenshots/11-asociacion-alta.png" width="450" alt="Association enrollment form and application steps"> |
+| <img src="docs/screenshots/02-alertas-seguridad.png" width="440" alt="Listado de alertas de seguridad"> | <img src="docs/screenshots/03-via-publica.png" width="440" alt="Listado de incidencias en la vía pública"> |
 
-[Browse all 25 screenshots](docs/screenshots/README.md), including the mobile dashboard, heatmap, and moderation tools.
+| Avisos de timos | Mascotas perdidas |
+| --- | --- |
+| <img src="docs/screenshots/04-timos.png" width="440" alt="Listado de avisos de timos"> | <img src="docs/screenshots/05-animales-perdidos.png" width="440" alt="Listado de alertas de mascotas perdidas"> |
 
-## Stack
+| Mapa vecinal | Mapa de calor |
+| --- | --- |
+| <img src="docs/screenshots/24-mapa.png" width="440" alt="Mapa vecinal con marcadores por tipo de aviso"> | <img src="docs/screenshots/06-mapa-calor.png" width="440" alt="Mapa de calor de incidencias vecinales"> |
 
-- Next.js
-- React
-- Tailwind CSS
-- Supabase
-- Leaflet / OpenStreetMap
-- Recharts
-- Cloudflare Workers with OpenNext
-- R2 for storage
+| Estadísticas del barrio | Mercadillo |
+| --- | --- |
+| <img src="docs/screenshots/07-estadisticas.png" width="440" alt="Estadísticas del barrio con indicadores y gráficos"> | <img src="docs/screenshots/08-mercado.png" width="440" alt="Mercadillo vecinal con anuncios de venta y préstamo"> |
 
-## Development
+| Directorio de profesionales | Nuevo anuncio |
+| --- | --- |
+| <img src="docs/screenshots/09-agenda-profesional.png" width="440" alt="Directorio de profesionales y servicios del barrio"> | <img src="docs/screenshots/10-nuevo-anuncio.png" width="440" alt="Formulario de nuevo anuncio del mercadillo"> |
 
-Use Node.js 22.13 or later.
+| Alta en la asociación | Seguridad en la vivienda |
+| --- | --- |
+| <img src="docs/screenshots/11-asociacion-alta.png" width="440" alt="Formulario y pasos de alta en la asociación"> | <img src="docs/screenshots/12-checklist.png" width="440" alt="Lista de comprobación de seguridad para viviendas"> |
+
+| Panel de administración | Gestión de inscripciones |
+| --- | --- |
+| <img src="docs/screenshots/14-admin.png" width="440" alt="Panel de administración y moderación"> | <img src="docs/screenshots/15-admin-inscripciones.png" width="440" alt="Pantalla de administración de expedientes de inscripción"> |
+
+| Perfil | Inicio de sesión |
+| --- | --- |
+| <img src="docs/screenshots/13-perfil.png" width="440" alt="Perfil y ajustes de cuenta"> | <img src="docs/screenshots/16-login.png" width="440" alt="Formulario de inicio de sesión"> |
+
+| Registro | Recuperación de contraseña |
+| --- | --- |
+| <img src="docs/screenshots/17-registro.png" width="440" alt="Formulario de registro de una cuenta"> | <img src="docs/screenshots/18-recuperar.png" width="440" alt="Formulario de recuperación de contraseña"> |
+
+| Aviso legal | Política de privacidad |
+| --- | --- |
+| <img src="docs/screenshots/19-aviso-legal.png" width="440" alt="Página de aviso legal"> | <img src="docs/screenshots/20-privacidad.png" width="440" alt="Página de política de privacidad"> |
+
+| Términos de uso | Política de cookies |
+| --- | --- |
+| <img src="docs/screenshots/21-terminos.png" width="440" alt="Página de términos de uso"> | <img src="docs/screenshots/22-cookies.png" width="440" alt="Página de política de cookies"> |
+
+Datos cartográficos © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright).
+
+## Tecnologías
+
+- Next.js, React y Tailwind CSS para la aplicación web.
+- Supabase para la base de datos, la autenticación y el almacenamiento.
+- Leaflet y OpenStreetMap para el mapa y Recharts para los gráficos.
+- Cloudflare Workers con OpenNext y R2 para el despliegue y el almacenamiento de archivos.
+
+## Desarrollo
+
+Usa Node.js 22.13 o posterior.
 
 ```bash
 git clone https://github.com/i12gocaj/BrillanteSeguro.com.git
@@ -61,30 +93,28 @@ cp .env.example .env.local
 npm run dev
 ```
 
-The app runs at `http://localhost:3000`.
-
-For production:
+La aplicación se abre en `http://localhost:3000`. Para compilarla y ejecutarla en modo de producción, usa estos comandos.
 
 ```bash
 npm run build
 npm run start
 ```
 
-## Starting with a Fresh Deployment
+## Nuevo despliegue
 
-- Use `.env.example` as the environment reference. Set your Supabase URL and public key for the browser, and keep service credentials and the association encryption secret on the server.
-- Review the database baseline and incremental migrations below before enabling sign-ups. Configure the Supabase Auth site URL, redirect URLs, and email delivery for the new domain.
-- For Cloudflare Workers with OpenNext, provision the R2 bucket and KV namespace. Set their bindings and the domain routes in `wrangler.jsonc`, then use `npm run deploy`.
-- Configure the association encryption secret, Resend sender and review address to enable document and enrollment workflows. Configure the timestamping service if the intended signing flow requires it.
-- Run a smoke test with disposable accounts that covers registration, sign-in, the map, an image upload, and an enrollment through the staff review screen.
+- Usa `.env.example` como referencia. Configura la URL y la clave pública de Supabase para el navegador. Guarda las credenciales de servicio y la clave de cifrado de la asociación en el servidor.
+- Revisa el esquema inicial y las migraciones antes de abrir el registro. Configura en Supabase Auth la URL del sitio, las URL de redirección y el envío de correo para el nuevo dominio.
+- Para desplegar en Cloudflare Workers con OpenNext, crea un bucket R2 y un espacio de nombres KV. Configura sus vinculaciones y las rutas del dominio en `wrangler.jsonc`. Ejecuta `npm run deploy`.
+- Para habilitar la documentación y las altas en la asociación, configura la clave de cifrado, el remitente de Resend y la dirección que recibe las solicitudes. Si el flujo de firma requiere sellado de tiempo, configura el servicio correspondiente.
+- Verifica con cuentas de prueba el registro, el inicio de sesión, el mapa, la subida de imágenes y la revisión de una inscripción desde el panel de administración.
 
-The archive contains source and screenshots. A new deployment starts with a new database and empty file storage.
+El repositorio conserva el código y las capturas. Un nuevo despliegue parte de una base de datos y un almacenamiento vacíos.
 
-## Database
+## Base de datos
 
-The SQL in `supabase/schema.sql`, `supabase/rls_policies.sql`, and `supabase/migrations/` records the baseline and subsequent schema changes. The migration directory starts with changes to existing tables. Review the baseline and migration order against a disposable Supabase project before using the schema for a fresh deployment. `supabase/storage_policies.sql` describes the storage access model.
+`supabase/schema.sql`, `supabase/rls_policies.sql` y `supabase/migrations/` recogen el esquema inicial y los cambios posteriores. Las primeras migraciones parten de tablas existentes. Revisa el esquema y el orden de las migraciones en un proyecto de prueba antes de configurar la base de datos del nuevo despliegue. El archivo `supabase/storage_policies.sql` describe el modelo de acceso a los archivos.
 
-Expected Supabase Storage buckets:
+La aplicación espera estos depósitos en Supabase Storage.
 
 - `seguridad-fotos`
 - `via-fotos`
@@ -93,8 +123,8 @@ Expected Supabase Storage buckets:
 - `mascotas-fotos`
 - `profesionales-fotos`
 
-Buckets should be private. The app stores internal object paths and generates signed URLs for authenticated users.
+Configura los depósitos como privados. La aplicación guarda rutas internas y genera URL firmadas para las cuentas autenticadas.
 
-## Privacy
+## Privacidad
 
-The project handles sensitive information: approximate locations, phone numbers, enrollment documents, and neighbourhood activity. For that reason, the repository does not include `.env` files, secrets, real data, or screenshots with personal information.
+La plataforma trata datos sensibles, entre ellos ubicaciones aproximadas, teléfonos, documentos de inscripción y actividad vecinal. El repositorio incluye datos ficticios en las capturas y una plantilla de configuración con valores de ejemplo.
