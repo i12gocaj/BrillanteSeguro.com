@@ -20,7 +20,7 @@ El portal reunió a más de 400 vecinos registrados. Se diseñó para compartir 
 
 ## Capturas
 
-Las 18 capturas se hicieron en la web desplegada. Las pantallas con sesión muestran ejemplos ficticios, incluidos los puntos del mapa, las estadísticas y los expedientes de inscripción.
+Las 17 capturas se hicieron en la web desplegada. Las pantallas con sesión muestran ejemplos ficticios, incluidos los puntos del mapa, las estadísticas y los expedientes de inscripción.
 
 <img src="docs/screenshots/01-dashboard.png" width="920" alt="Panel principal de BrillanteSeguro con acceso a los servicios vecinales">
 
@@ -55,10 +55,6 @@ Las 18 capturas se hicieron en la web desplegada. Las pantallas con sesión mues
 | Panel de administración | Gestión de inscripciones |
 | --- | --- |
 | <img src="docs/screenshots/14-admin.png" width="440" alt="Panel de administración y moderación"> | <img src="docs/screenshots/15-admin-inscripciones.png" width="440" alt="Pantalla de administración de expedientes de inscripción"> |
-
-| Recuperación de contraseña |
-| --- |
-| <img src="docs/screenshots/18-recuperar.png" width="440" alt="Formulario de recuperación de contraseña"> |
 
 Datos cartográficos © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright).
 
