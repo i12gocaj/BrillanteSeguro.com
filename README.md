@@ -20,7 +20,7 @@ El portal reunió a más de 400 vecinos registrados. Se diseñó para compartir 
 
 ## Capturas
 
-Las 25 capturas se hicieron en la web desplegada. Las pantallas con sesión muestran ejemplos ficticios, incluidos los puntos del mapa, las estadísticas y los expedientes de inscripción.
+Las 18 capturas se hicieron en la web desplegada. Las pantallas con sesión muestran ejemplos ficticios, incluidos los puntos del mapa, las estadísticas y los expedientes de inscripción.
 
 <img src="docs/screenshots/01-dashboard.png" width="920" alt="Panel principal de BrillanteSeguro con acceso a los servicios vecinales">
 
@@ -56,21 +56,9 @@ Las 25 capturas se hicieron en la web desplegada. Las pantallas con sesión mues
 | --- | --- |
 | <img src="docs/screenshots/14-admin.png" width="440" alt="Panel de administración y moderación"> | <img src="docs/screenshots/15-admin-inscripciones.png" width="440" alt="Pantalla de administración de expedientes de inscripción"> |
 
-| Perfil | Inicio de sesión |
-| --- | --- |
-| <img src="docs/screenshots/13-perfil.png" width="440" alt="Perfil y ajustes de cuenta"> | <img src="docs/screenshots/16-login.png" width="440" alt="Formulario de inicio de sesión"> |
-
-| Registro | Recuperación de contraseña |
-| --- | --- |
-| <img src="docs/screenshots/17-registro.png" width="440" alt="Formulario de registro de una cuenta"> | <img src="docs/screenshots/18-recuperar.png" width="440" alt="Formulario de recuperación de contraseña"> |
-
-| Aviso legal | Política de privacidad |
-| --- | --- |
-| <img src="docs/screenshots/19-aviso-legal.png" width="440" alt="Página de aviso legal"> | <img src="docs/screenshots/20-privacidad.png" width="440" alt="Página de política de privacidad"> |
-
-| Términos de uso | Política de cookies |
-| --- | --- |
-| <img src="docs/screenshots/21-terminos.png" width="440" alt="Página de términos de uso"> | <img src="docs/screenshots/22-cookies.png" width="440" alt="Página de política de cookies"> |
+| Recuperación de contraseña |
+| --- |
+| <img src="docs/screenshots/18-recuperar.png" width="440" alt="Formulario de recuperación de contraseña"> |
 
 Datos cartográficos © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright).
 
