@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createServerSupabaseClient, getSessionTokenFromRequest, getVerifiedServerSession } from '@/lib/server/supabaseServer'
 import { uploadAppStorageObject } from '@/lib/server/appStorage'
+import { getProfessionalStorageOwner } from '@/lib/server/professionalStorage'
 import { isUserMediaBucket, normalizeStorageObjectPath, validateGeneralImageUpload } from '@/lib/storage'
 
 function buildStorageObjectPath(userId, filename) {
@@ -35,6 +36,7 @@ export async function POST(request) {
 
     const formData = await request.formData().catch(() => null)
     const bucket = String(formData?.get('bucket') || '').trim()
+    const professionalContactId = String(formData?.get('professionalContactId') || '').trim()
     const file = formData?.get('file')
 
     if (!isUserMediaBucket(bucket)) {
@@ -48,8 +50,16 @@ export async function POST(request) {
     try {
         validateGeneralImageUpload(file)
 
+        const ownerId = bucket === 'profesionales-fotos' && professionalContactId
+            ? await getProfessionalStorageOwner(supabase, user.id, professionalContactId)
+            : user.id
+
+        if (!ownerId) {
+            return NextResponse.json({ error: 'No puedes cambiar la portada de esta ficha' }, { status: 403 })
+        }
+
         const filename = normalizeStorageObjectPath(file.name || 'upload.webp').split('/').at(-1) || 'upload.webp'
-        const objectPath = buildStorageObjectPath(user.id, filename)
+        const objectPath = buildStorageObjectPath(ownerId, filename)
         const bytes = new Uint8Array(await file.arrayBuffer())
         const storedPath = await uploadAppStorageObject(
             supabase,

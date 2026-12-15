@@ -9,6 +9,7 @@ import { Header, BottomNav } from '@/components/layout/Header'
 import { Spinner, EmptyState, Alert, Tabs, ConfirmDialog, PaginationControls } from '@/components/ui/Common'
 import MercadoComposerModal from '@/components/mercado/MercadoComposerModal'
 import ProfessionalContactModal from '@/components/mercado/ProfessionalContactModal'
+import ProfessionalCover from '@/components/mercado/ProfessionalCover'
 import MarketplaceImageLightbox from '@/components/mercado/MarketplaceImageLightbox'
 import TutorialOverlay from '@/components/tutorial/TutorialOverlay'
 import { Select, PriceInput } from '@/components/ui/FormFields'
@@ -56,7 +57,8 @@ function getProfessionalCategoryBadgeClass(category) {
 
 export default function MercadoPageClient({ initialTab = 'todos', initialComposer = false, tutorialMode = false }) {
     const router = useRouter()
-    const { user, loading: authLoading } = useAuth()
+    const { user, profile, loading: authLoading } = useAuth()
+    const isAdmin = profile?.rol === 'administrador_barrio'
     const [anuncios, setAnuncios] = useState([])
     const [misAnuncios, setMisAnuncios] = useState([])
     const [professionalContacts, setProfessionalContacts] = useState([])
@@ -97,6 +99,7 @@ export default function MercadoPageClient({ initialTab = 'todos', initialCompose
     const [busquedaProfesional, setBusquedaProfesional] = useState('')
     const [professionalSearchTerm, setProfessionalSearchTerm] = useState('')
     const [filtroCategoriaProfesional, setFiltroCategoriaProfesional] = useState('')
+    const [includePausedProfessionals, setIncludePausedProfessionals] = useState(false)
 
     useEffect(() => {
         const timeoutId = setTimeout(() => {
@@ -124,7 +127,7 @@ export default function MercadoPageClient({ initialTab = 'todos', initialCompose
 
     useEffect(() => {
         setCurrentPage(1)
-    }, [activeTab, searchTerm, filtroCategoria, filtroOperacion, precioMin, precioMax, professionalSearchTerm, filtroCategoriaProfesional])
+    }, [activeTab, searchTerm, filtroCategoria, filtroOperacion, precioMin, precioMax, professionalSearchTerm, filtroCategoriaProfesional, includePausedProfessionals])
 
     const clearComposerQueryParam = useCallback(() => {
         if (typeof window === 'undefined') return
@@ -168,6 +171,7 @@ export default function MercadoPageClient({ initialTab = 'todos', initialCompose
                     ? getProfessionalContactsPage({
                         busqueda: professionalSearchTerm,
                         categoria: filtroCategoriaProfesional || null,
+                        includePaused: includePausedProfessionals,
                         page: currentPage,
                         pageSize: MARKET_PAGE_SIZE
                     })
@@ -193,7 +197,7 @@ export default function MercadoPageClient({ initialTab = 'todos', initialCompose
         } finally {
             setLoading(false)
         }
-    }, [user, searchTerm, filtroCategoria, filtroOperacion, precioMin, precioMax, activeTab, currentPage, professionalSearchTerm, filtroCategoriaProfesional])
+    }, [user, searchTerm, filtroCategoria, filtroOperacion, precioMin, precioMax, activeTab, currentPage, professionalSearchTerm, filtroCategoriaProfesional, includePausedProfessionals])
 
     const loadMarketplaceSummary = useCallback(async () => {
         if (!user) return
@@ -339,19 +343,21 @@ export default function MercadoPageClient({ initialTab = 'todos', initialCompose
         }
     }
 
-    const handleOpenImageViewer = (anuncio, startIndex = 0) => {
-        const photos = (anuncio?.fotos || [])
-            .map((foto) => foto?.url_foto || foto?.url || null)
-            .filter(Boolean)
-
-        if (photos.length === 0) return
-
+    const openImageViewer = (title, photos) => {
         setImageViewerState({
             isOpen: true,
-            title: anuncio?.titulo || 'Fotos del anuncio',
+            title,
             photos,
-            index: Math.min(Math.max(startIndex, 0), photos.length - 1)
+            index: 0
         })
+    }
+
+    const handleOpenImageViewer = (anuncio) => {
+        const photos = (anuncio.fotos || [])
+            .map((foto) => foto?.url_foto || foto?.url)
+            .filter(Boolean)
+
+        if (photos.length) openImageViewer(anuncio.titulo, photos)
     }
 
     const handleCloseImageViewer = () => {
@@ -536,12 +542,6 @@ export default function MercadoPageClient({ initialTab = 'todos', initialCompose
                     </Alert>
                 )}
 
-                {isProfessionalTab && myProfessionalContacts.some((contact) => !contact.activo) && (
-                    <Alert type="warning" className="mb-4">
-                        Tienes fichas pausadas que no aparecen en la agenda. Edítalas para volver a activarlas cuando quieras.
-                    </Alert>
-                )}
-
                 <div className="mb-6">
                     <Tabs tabs={tabs} activeTab={activeTab} onChange={handleTabChange} scrollOnMobile />
                 </div>
@@ -562,6 +562,19 @@ export default function MercadoPageClient({ initialTab = 'todos', initialCompose
                                 onChange={(e) => setFiltroCategoriaProfesional(e.target.value)}
                                 options={professionalCategoryOptions}
                             />
+                            {(isAdmin || myProfessionalContacts.some((contact) => !contact.activo)) && (
+                                <label className="flex items-center gap-2 text-sm text-dark-200 sm:col-span-2">
+                                    <input
+                                        type="checkbox"
+                                        checked={includePausedProfessionals}
+                                        onChange={(event) => {
+                                            setCurrentPage(1)
+                                            setIncludePausedProfessionals(event.target.checked)
+                                        }}
+                                    />
+                                    {isAdmin ? 'Incluir fichas pausadas' : 'Incluir mis fichas pausadas'}
+                                </label>
+                            )}
                         </div>
                     ) : (
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -651,15 +664,12 @@ export default function MercadoPageClient({ initialTab = 'todos', initialCompose
                                         animate={{ opacity: 1, y: 0 }}
                                         className="card"
                                     >
-                                        {contact.url_foto_portada && (
-                                            <div className="relative mb-4 overflow-hidden rounded-2xl border border-white/10 bg-dark-950/65">
-                                                <img
-                                                    src={contact.url_foto_portada}
-                                                    alt={contact.nombre_publico}
-                                                    className="h-48 w-full object-cover"
-                                                />
-                                            </div>
-                                        )}
+                                        <ProfessionalCover
+                                            src={contact.url_foto_portada}
+                                            name={contact.nombre_publico}
+                                            onOpen={() => openImageViewer(contact.nombre_publico, [contact.url_foto_portada])}
+                                            className="mb-4 h-56 sm:h-64"
+                                        />
 
                                         <div className="mb-3 flex items-start justify-between gap-4">
                                             <div className="min-w-0">
@@ -668,6 +678,7 @@ export default function MercadoPageClient({ initialTab = 'todos', initialCompose
                                                     <span className={`badge ${getProfessionalCategoryBadgeClass(contact.categoria)}`}>
                                                         {CATEGORIA_PROFESIONAL_LABELS[contact.categoria] || contact.categoria}
                                                     </span>
+                                                    {!contact.activo && <span className="badge badge-gray">Pausada</span>}
                                                     {contact.tipo_contacto === 'recomendado' && (
                                                         <span className="badge badge-primary">
                                                             {TIPO_CONTACTO_PROFESIONAL_LABELS.recomendado}
@@ -681,19 +692,20 @@ export default function MercadoPageClient({ initialTab = 'todos', initialCompose
                                                 </div>
                                             </div>
 
-                                            {contact.usuario_id === user.id && (
+                                            {(contact.usuario_id === user.id || isAdmin) && (
                                                 <div className="flex items-center gap-2">
                                                     <button
                                                         type="button"
                                                         onClick={() => openProfessionalForm(contact)}
                                                         className="rounded-lg p-2 text-dark-400 hover:text-primary-400"
                                                         title="Editar ficha"
+                                                        aria-label={`Editar ficha de ${contact.nombre_publico}`}
                                                     >
                                                         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                                         </svg>
                                                     </button>
-                                                    <button
+                                                    {contact.usuario_id === user.id && <button
                                                         type="button"
                                                         onClick={() => setProfessionalDeleteTarget(contact.id)}
                                                         className="rounded-lg p-2 text-dark-400 hover:text-danger-400"
@@ -702,12 +714,12 @@ export default function MercadoPageClient({ initialTab = 'todos', initialCompose
                                                         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                                         </svg>
-                                                    </button>
+                                                    </button>}
                                                 </div>
                                             )}
                                         </div>
 
-                                        <p className="mb-4 line-clamp-4 text-dark-300">{contact.descripcion}</p>
+                                        <p className="mb-4 whitespace-pre-wrap break-words text-dark-300">{contact.descripcion}</p>
 
                                         <div className="mb-4 rounded-2xl border border-white/10 bg-dark-950/45 p-4">
                                             <p className="text-xs uppercase tracking-[0.18em] text-dark-500">Contacto profesional</p>

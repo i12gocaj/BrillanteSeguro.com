@@ -1,8 +1,8 @@
 'use client'
-/* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
+import ProfessionalCover from './ProfessionalCover'
 import { useAuth } from '@/context/AuthContext'
 import { Input, Select, Switch, Textarea } from '@/components/ui/FormFields'
 import { Alert, Spinner } from '@/components/ui/Common'
@@ -38,16 +38,16 @@ export default function ProfessionalContactModal({
         if (!user) return
 
         const tipoContacto = initialContact?.tipo_contacto === 'recomendado' ? 'recomendado' : 'propio'
-        const isRecomendado = tipoContacto === 'recomendado'
+        const useOwnDetails = !initialContact && tipoContacto === 'propio'
 
         setFormData({
             tipo_contacto: tipoContacto,
             nombre_publico: initialContact?.nombre_publico || '',
             categoria: initialContact?.categoria || '',
             descripcion: initialContact?.descripcion || '',
-            zona_texto: initialContact?.zona_texto || (isRecomendado ? '' : profile?.direccion_aproximada || ''),
-            contacto_telefono: initialContact?.contacto_telefono || (isRecomendado ? '' : profile?.telefono || ''),
-            contacto_email: initialContact?.contacto_email || (isRecomendado ? '' : user.email || ''),
+            zona_texto: (useOwnDetails ? profile?.direccion_aproximada : initialContact?.zona_texto) || '',
+            contacto_telefono: (useOwnDetails ? profile?.telefono : initialContact?.contacto_telefono) || '',
+            contacto_email: (useOwnDetails ? user.email : initialContact?.contacto_email) || '',
             enlace_externo: initialContact?.enlace_externo || '',
             activo: initialContact?.activo ?? true
         })
@@ -131,16 +131,19 @@ export default function ProfessionalContactModal({
         setLoading(true)
         setError(null)
         const previousCoverReference = initialContact?.url_foto_portada_storage_path || initialContact?.url_foto_portada || null
+        const ownerId = initialContact?.usuario_id || user.id
+        const storageOptions = ownerId === user.id ? undefined : { professionalContactId: initialContact.id }
         let uploadedCoverPath = null
+        let savedContact
 
         try {
             if (coverFile) {
-                uploadedCoverPath = await uploadImage(coverFile, 'profesionales-fotos', user.id)
+                uploadedCoverPath = await uploadImage(coverFile, 'profesionales-fotos', ownerId, storageOptions)
             }
 
-            const savedContact = await upsertProfessionalContact({
+            savedContact = await upsertProfessionalContact({
                 id: initialContact?.id,
-                usuario_id: user.id,
+                ...(!initialContact && { usuario_id: user.id }),
                 ...formData,
                 url_foto_portada: coverRemoved
                     ? uploadedCoverPath
@@ -149,19 +152,17 @@ export default function ProfessionalContactModal({
 
             if ((coverRemoved || uploadedCoverPath) && previousCoverReference && previousCoverReference !== uploadedCoverPath) {
                 try {
-                    await deleteImages('profesionales-fotos', [previousCoverReference])
+                    await deleteImages('profesionales-fotos', [previousCoverReference], storageOptions)
                 } catch (cleanupError) {
                     console.warn('Could not clean up previous professional cover:', cleanupError)
                 }
             }
 
-            await onSuccess?.(savedContact)
-            onClose?.()
         } catch (submitError) {
             console.error('Error saving professional contact:', submitError)
             if (uploadedCoverPath) {
                 try {
-                    await deleteImages('profesionales-fotos', [uploadedCoverPath])
+                    await deleteImages('profesionales-fotos', [uploadedCoverPath], storageOptions)
                 } catch (cleanupError) {
                     console.warn('Could not clean up professional cover after failure:', cleanupError)
                 }
@@ -169,6 +170,11 @@ export default function ProfessionalContactModal({
             setError(submitError.message || 'No se pudo guardar la ficha profesional.')
         } finally {
             setLoading(false)
+        }
+
+        if (savedContact) {
+            await onSuccess?.(savedContact)
+            onClose?.()
         }
     }
 
@@ -221,11 +227,11 @@ export default function ProfessionalContactModal({
                             </Alert>
                         )}
 
-                        <Alert type="info">
+                        {!initialContact && <Alert type="info">
                             {isRecomendado
                                 ? 'Publica los datos de un profesional de confianza que quieras recomendar a tus vecinos. Asegúrate de tener su consentimiento para compartir sus datos.'
-                                : 'Puedes publicar tantas fichas como servicios ofrezcas: tus servicios propios y también profesionales de confianza que quieras recomendar.'}
-                        </Alert>
+                                : 'Si ya tienes una ficha para este servicio, edítala desde la agenda.'}
+                        </Alert>}
 
                         <Select
                             label="Tipo de ficha *"
@@ -291,26 +297,18 @@ export default function ProfessionalContactModal({
                                 )}
                             </div>
 
-                            {coverPreview ? (
-                                <div className="mt-3 overflow-hidden rounded-2xl border border-white/10 bg-dark-950/70">
-                                    <img src={coverPreview} alt="Portada profesional" className="h-44 w-full object-cover" />
-                                </div>
-                            ) : (
-                                <label className="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-dark-700 px-4 py-10 text-center transition-colors hover:border-dark-500">
-                                    <svg className="mb-2 h-7 w-7 text-dark-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                                    </svg>
-                                    <span className="text-sm font-medium text-dark-200">Añadir portada</span>
-                                    <span className="mt-1 text-xs text-dark-500">JPG, PNG o WebP. Máximo 10 MB.</span>
-                                    <input
-                                        ref={coverInputRef}
-                                        type="file"
-                                        accept="image/png,image/jpeg,image/webp"
-                                        onChange={handleCoverChange}
-                                        className="hidden"
-                                    />
-                                </label>
-                            )}
+                            <ProfessionalCover src={coverPreview} name={formData.nombre_publico || 'la ficha'} className="mt-3 h-44" />
+                            <label className="mt-3 inline-flex cursor-pointer flex-col rounded-xl border border-dark-700 px-4 py-2 text-sm text-dark-200 hover:border-dark-500 focus-within:ring-2 focus-within:ring-primary-500">
+                                {coverPreview ? 'Cambiar portada' : 'Añadir portada'}
+                                <span className="text-xs text-dark-500">JPG, PNG o WebP. Máximo 10 MB.</span>
+                                <input
+                                    ref={coverInputRef}
+                                    type="file"
+                                    accept="image/png,image/jpeg,image/webp"
+                                    onChange={handleCoverChange}
+                                    className="sr-only"
+                                />
+                            </label>
                         </div>
 
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

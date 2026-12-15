@@ -1396,6 +1396,7 @@ export async function getMarketplaceUserSummary(userId) {
 export async function getProfessionalContactsPage({
     busqueda,
     categoria,
+    includePaused = false,
     page = 1,
     pageSize = 12
 } = {}) {
@@ -1403,9 +1404,11 @@ export async function getProfessionalContactsPage({
     let query = supabase
         .from('contactos_profesionales')
         .select('*, perfiles_usuarios(nombre)', { count: 'exact' })
-        .eq('activo', true)
+        .order('activo', { ascending: false })
         .order('fecha_creacion', { ascending: false })
         .range(pagination.from, pagination.to)
+
+    if (!includePaused) query = query.eq('activo', true)
 
     if (categoria) {
         query = query.eq('categoria', categoria)
@@ -1436,14 +1439,13 @@ export async function getMyProfessionalContacts(userId) {
 }
 
 export async function upsertProfessionalContact(payload) {
-    const sanitizedPayload = normalizeProfessionalContactPayload(payload)
-    const hasId = Boolean(sanitizedPayload.id)
+    const { id, usuario_id: ownerId, ...contactFields } = normalizeProfessionalContactPayload(payload)
 
-    if (!hasId && sanitizedPayload.usuario_id) {
+    if (!id && ownerId) {
         const { count, error: countError } = await supabase
             .from('contactos_profesionales')
             .select('id', { count: 'exact', head: true })
-            .eq('usuario_id', sanitizedPayload.usuario_id)
+            .eq('usuario_id', ownerId)
 
         if (countError) throw countError
 
@@ -1452,14 +1454,14 @@ export async function upsertProfessionalContact(payload) {
         }
     }
 
-    const query = hasId
+    const query = id
         ? supabase
             .from('contactos_profesionales')
-            .update(sanitizedPayload)
-            .eq('id', sanitizedPayload.id)
+            .update(contactFields)
+            .eq('id', id)
         : supabase
             .from('contactos_profesionales')
-            .insert(sanitizedPayload)
+            .insert({ ...contactFields, usuario_id: ownerId })
 
     const { data, error } = await query.select().single()
 
@@ -2045,7 +2047,7 @@ export function validateImageFile(file) {
     return validateGeneralImageUpload(file)
 }
 
-export async function uploadImage(file, bucket, folder = '') {
+export async function uploadImage(file, bucket, folder = '', { professionalContactId } = {}) {
     validateImageFile(file)
 
     // Comprimir imagen a WebP con una estrategia algo más conservadora
@@ -2066,7 +2068,7 @@ export async function uploadImage(file, bucket, folder = '') {
 
     const formData = new FormData()
     formData.append('bucket', bucket)
-    formData.append('folder', folder)
+    if (professionalContactId) formData.append('professionalContactId', professionalContactId)
     formData.append('file', compressedFile, fileName.split('/').at(-1) || 'upload.webp')
 
     const response = await fetch('/api/storage/upload', {
@@ -2083,14 +2085,15 @@ export async function uploadImage(file, bucket, folder = '') {
     return payload?.path || fileName
 }
 
-export async function deleteImages(bucket, references = []) {
+export async function deleteImages(bucket, references = [], { professionalContactId } = {}) {
     const storagePaths = getStoragePathsForBucket(bucket, references)
     if (storagePaths.length === 0) return
 
     await performApiMutation('/api/storage/delete', {
         body: JSON.stringify({
             bucket,
-            paths: storagePaths
+            paths: storagePaths,
+            professionalContactId
         })
     })
 }

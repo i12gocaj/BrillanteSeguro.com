@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createServerSupabaseClient, getSessionTokenFromRequest, getVerifiedServerSession } from '@/lib/server/supabaseServer'
 import { removeAppStorageObjects } from '@/lib/server/appStorage'
+import { getProfessionalStorageOwner } from '@/lib/server/professionalStorage'
 import { getStorageObjectPath, isUserMediaBucket } from '@/lib/storage'
 
 export async function POST(request) {
@@ -20,23 +21,29 @@ export async function POST(request) {
     const payload = await request.json().catch(() => null)
     const bucket = String(payload?.bucket || '').trim()
     const references = Array.isArray(payload?.paths) ? payload.paths : []
+    const professionalContactId = String(payload?.professionalContactId || '').trim()
 
     if (!isUserMediaBucket(bucket)) {
         return NextResponse.json({ error: 'Bucket no permitido' }, { status: 400 })
     }
 
-    const storagePaths = [...new Set(
-        references
-            .map((reference) => getStorageObjectPath(reference, bucket))
-            .filter((path) => typeof path === 'string' && path.startsWith(`${user.id}/`))
-    )]
-
-    if (storagePaths.length === 0) {
-        return NextResponse.json({ ok: true }, { headers: { 'Cache-Control': 'no-store' } })
-    }
-
     try {
-        await removeAppStorageObjects(supabase, bucket, storagePaths, { allowMissingBucket: true })
+        const ownerId = bucket === 'profesionales-fotos' && professionalContactId
+            ? await getProfessionalStorageOwner(supabase, user.id, professionalContactId)
+            : user.id
+
+        if (!ownerId) {
+            return NextResponse.json({ error: 'No puedes gestionar la portada de esta ficha' }, { status: 403 })
+        }
+
+        const storagePaths = [...new Set(
+            references
+                .map((reference) => getStorageObjectPath(reference, bucket))
+                .filter((path) => typeof path === 'string' && path.startsWith(`${ownerId}/`))
+        )]
+        if (storagePaths.length) {
+            await removeAppStorageObjects(supabase, bucket, storagePaths, { allowMissingBucket: true })
+        }
 
         return NextResponse.json({ ok: true }, {
             headers: {
