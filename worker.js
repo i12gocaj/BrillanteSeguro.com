@@ -75,7 +75,7 @@ function safeDecode(pathname) {
     }
 }
 
-export function isCheapNotFound(rawPathname) {
+function isCheapNotFound(rawPathname) {
     const pathname = safeDecode(rawPathname);
     const lower = pathname.toLowerCase();
 
