@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { useAuth } from '@/context/AuthContext'
 import { BrandLockup } from '@/components/branding/Brand'
@@ -14,8 +14,14 @@ import { resendSignupConfirmation } from '@/lib/supabase'
 const RESEND_COOLDOWN_SECONDS = 300
 const RESEND_STORAGE_KEY = 'bse_resend_confirmation_at'
 
-export default function LoginPageClient({ pendingVerification = false, authRequired = false, redirectTo = '', passwordReset = false }) {
+export default function LoginPageClient() {
     const router = useRouter()
+    const searchParams = useSearchParams()
+    const pendingVerification = searchParams.get('pendingVerification') === '1'
+    const authRequired = searchParams.get('reason') === 'auth'
+    const nextParam = searchParams.get('next')
+    const redirectTo = typeof nextParam === 'string' ? nextParam : ''
+    const passwordReset = searchParams.get('passwordReset') === '1'
     const { login, loading, user, clearError } = useAuth()
 
     const [email, setEmail] = useState('')

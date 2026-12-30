@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"main": ".open-next/worker.js",
+	"main": "worker.js",
 	"name": "brillanteseguro",
 	"workers_dev": false,
 	"compatibility_date": "2026-03-19",

@@ -515,12 +515,13 @@ function ChecklistQuickActionCard({ summary, loading = false }) {
     )
 }
 
-function DashboardPage({ accessDenied }) {
+function DashboardPage() {
     const router = useRouter()
     const searchParams = useSearchParams()
     const { profile, user, refreshProfile } = useAuth()
     const displayName = profile?.nombre || user?.email?.split('@')?.[0] || 'vecino'
     const tutorialStep = searchParams.get('tutorial')
+    const accessDenied = searchParams.get('reason') === 'admin'
     const isDashboardTutorial = tutorialStep === 'dashboard'
     const isBuzonTutorial = tutorialStep === 'buzon'
     const [homeSnapshot, setHomeSnapshot] = useState(EMPTY_HOME_SNAPSHOT)
@@ -815,7 +816,7 @@ function DashboardQuickActions({ checklistSummary, checklistLoading }) {
     )
 }
 
-export default function HomePageClient({ accessDenied = false }) {
+export default function HomePageClient() {
     const { user, loading } = useAuth()
     const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false)
 
@@ -831,5 +832,5 @@ export default function HomePageClient({ accessDenied = false }) {
         )
     }
 
-    return user ? <DashboardPage accessDenied={accessDenied} /> : <LandingPage />
+    return user ? <DashboardPage /> : <LandingPage />
 }
