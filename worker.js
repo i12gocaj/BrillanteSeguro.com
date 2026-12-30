@@ -106,13 +106,87 @@ function cheapNotFound(method) {
     });
 }
 
+// Prerendered pages (/, legal pages, login, registro, recuperar, reset-password and
+// the prerendered not-found page) are served from the cache with the nonce they had
+// at build time, while the middleware sends a new nonce in the CSP on every request.
+// The two never match, so for those responses the nonce is replaced by the sha256
+// hashes of their inline scripts, and 'self' allows the app's own script files
+// ('strict-dynamic' would make the browser ignore 'self'). No 'unsafe-inline'.
+const STATIC_CSP_CACHE = new Map();
+
+async function sha256Base64(text) {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    let binary = "";
+    for (const byte of new Uint8Array(digest)) binary += String.fromCharCode(byte);
+    return btoa(binary);
+}
+
+async function inlineHashes(html, tag, skipExternal) {
+    const hashes = new Set();
+    const pattern = new RegExp(`<${tag}\\b([^>]*)>([\\s\\S]*?)<\\/${tag}>`, "gi");
+    let match;
+    while ((match = pattern.exec(html)) !== null) {
+        if (skipExternal && /\ssrc\s*=/i.test(match[1])) continue;
+        hashes.add(`'sha256-${await sha256Base64(match[2])}'`);
+    }
+    return [...hashes];
+}
+
+function replaceDirective(csp, name, build) {
+    return csp
+        .split(";")
+        .map((part) => {
+            const trimmed = part.trim();
+            if (trimmed !== name && !trimmed.startsWith(`${name} `)) return trimmed;
+            return build(trimmed.split(/\s+/).slice(1));
+        })
+        .filter(Boolean)
+        .join("; ");
+}
+
+async function withStaticCsp(request, response) {
+    const contentType = response.headers.get("content-type") || "";
+    if (!contentType.includes("text/html")) return response;
+    if (response.headers.get("x-nextjs-prerender") !== "1") return response;
+    const csp = response.headers.get("content-security-policy");
+    if (!csp || !csp.includes("'nonce-")) return response;
+
+    const html = await response.text();
+    const key = `${new URL(request.url).pathname}|${response.status}|${html.length}`;
+    let hashes = STATIC_CSP_CACHE.get(key);
+    if (!hashes) {
+        hashes = {
+            scripts: await inlineHashes(html, "script", true),
+            styles: await inlineHashes(html, "style", false),
+        };
+        STATIC_CSP_CACHE.set(key, hashes);
+    }
+
+    let staticCsp = replaceDirective(csp, "script-src", (sources) =>
+        ["script-src", ...new Set(["'self'", ...sources.filter((s) => !s.startsWith("'nonce-") && s !== "'strict-dynamic'"), ...hashes.scripts])].join(" ")
+    );
+    staticCsp = replaceDirective(staticCsp, "style-src", (sources) =>
+        ["style-src", ...new Set([...sources.filter((s) => !s.startsWith("'nonce-")), ...hashes.styles])].join(" ")
+    );
+
+    const headers = new Headers(response.headers);
+    headers.set("content-security-policy", staticCsp);
+    headers.delete("content-length");
+    return new Response(request.method === "HEAD" ? null : html, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
+    });
+}
+
 const worker = {
     async fetch(request, env, ctx) {
         const { pathname } = new URL(request.url);
         if (isCheapNotFound(pathname)) {
             return cheapNotFound(request.method);
         }
-        return openNextWorker.fetch(request, env, ctx);
+        const response = await openNextWorker.fetch(request, env, ctx);
+        return withStaticCsp(request, response);
     },
 };
 

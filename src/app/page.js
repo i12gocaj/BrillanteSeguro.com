@@ -1,9 +1,10 @@
+import { Suspense } from 'react'
 import HomePageClient from './HomePageClient'
-import { getSearchParamValue } from '@/lib/utils'
 
-export default async function HomePage({ searchParams }) {
-    const resolvedSearchParams = await searchParams
-    const reasonParam = getSearchParamValue(resolvedSearchParams, 'reason')
-
-    return <HomePageClient accessDenied={reasonParam === 'admin'} />
+export default function HomePage() {
+    return (
+        <Suspense fallback={null}>
+            <HomePageClient />
+        </Suspense>
+    )
 }

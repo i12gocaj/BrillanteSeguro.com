@@ -1,6 +1,5 @@
 import './globals.css'
 import { Manrope, Marcellus } from 'next/font/google'
-import { connection } from 'next/server'
 import { AuthProvider } from '@/context/AuthContext'
 import ServiceWorkerRegistrar from '@/components/app/ServiceWorkerRegistrar'
 
@@ -51,9 +50,7 @@ export const viewport = {
     themeColor: '#4b7469',
 }
 
-export default async function RootLayout({ children }) {
-    await connection()
-
+export default function RootLayout({ children }) {
     return (
         <html lang="es" className="dark">
             <head>
